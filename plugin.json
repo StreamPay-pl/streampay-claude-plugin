@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "streampay",
-  "version": "1.0.6",
+  "version": "1.0.9",
   "description": "Sprawdzaj wpłaty, twórz widgety i szablony, konfiguruj subskrypcje Kick v2 i dźwięki galerii oraz zarządzaj wyglądem, filtrem treści i stroną wpłat StreamPay.",
   "author": {
     "name": "StreamPay",
@@ -96,7 +96,7 @@
         "commerce_description": "StreamPay tools read donation records, create widgets and templates, update creator settings and queue explicitly requested test alerts. They do not initiate payments, purchases or transfers."
       },
       "publication": {
-        "release_notes": "Wersja 1.0.6 opisuje 23 narzędzia MCP. text_styles przyjmuje obrys tekstu (border, border_color, w widgetach v2 także border_width 1–10 px) oraz w v2 wielkie litery (uppercase, także dla dynamicznych nicków); obrys v2 łączy się z font_shadow, więc tekst może mieć jednocześnie obrys i poświatę. date_to kończy okres wpłat także w rankingu ostatnich wpłat. Wymaga wdrożenia migracji i frontendu widgetów. Zachowuje send_feedback, equal_column_widths i initial_donations z 1.0.5, podkreślenie tekstów z 1.0.4 oraz subskrypcje Kick v2 i list_sounds z 1.0.3. Każda zmieniana lista zastępuje cały zestaw; zachowaj pozostałe pozycje, reguły i ID. Konfiguracja nie generuje wpłat, subskrypcji, płatności ani TTS. Test Kick nie jest dostępny; pozostałe zdarzenia Twitch/Kick są tylko do odczytu."
+        "release_notes": "Wersja 1.0.9 opisuje 26 narzędzi MCP. Nowe get_poll i manage_poll obsługują głosowanie wpłatami: odczyt wyników, utworzenie, rozpoczęcie i zakończenie ankiety (1 zł = 1 głos); rozpoczęcie i zakończenie widać na transmisji, więc wymagają confirm_live=true. Z wersji 1.0.8: update-countdown-tool przyjmuje remaining_seconds, czyli czas początkowy odliczania (np. 7200 = 02:00:00), oraz running, które uruchamia lub wstrzymuje odliczanie; zatrzymany licznik stoi na ustawionym czasie. Nowe narzędzie change_countdown_time dodaje lub odejmuje czas i wymaga confirm_live=true. Sterowanie odliczaniem jest widoczne na transmisji, więc działa tylko na wyraźną prośbę. get-widget-tool zwraca remaining_seconds i is_running. Wymaga wdrożenia backendu. Zachowuje width celu z 1.0.7, obrys i wielkie litery w text_styles oraz date_to rankingu ostatnich wpłat z 1.0.6, send_feedback, equal_column_widths i initial_donations z 1.0.5, podkreślenie tekstów z 1.0.4 oraz subskrypcje Kick v2 i list_sounds z 1.0.3. Każda zmieniana lista zastępuje cały zestaw; zachowaj pozostałe pozycje, reguły i ID. Konfiguracja nie generuje wpłat, subskrypcji, płatności ani TTS. Test Kick nie jest dostępny; pozostałe zdarzenia Twitch/Kick są tylko do odczytu."
       }
     }
   }

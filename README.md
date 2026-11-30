@@ -1,13 +1,15 @@
 # Plugin StreamPay
 
-Plugin łączy obsługiwanych asystentów AI z kontem twórcy StreamPay przez OAuth 2.0. Użytkownik widzi wymagane uprawnienia i sam je akceptuje. Wersja 1.0.6 opisuje 23 narzędzia MCP.
+Plugin łączy obsługiwanych asystentów AI z kontem twórcy StreamPay przez OAuth 2.0. Użytkownik widzi wymagane uprawnienia i sam je akceptuje. Wersja 1.0.9 opisuje 26 narzędzi MCP.
 
 ## Możliwości i ograniczenia
 
 - Wpłaty, statystyki i ranking wspierających.
+- Głosowanie wpłatami: wyniki, utworzenie, rozpoczęcie i zakończenie ankiety (`get_poll`, `manage_poll`). Rozpoczęcie i zakończenie widać na transmisji, więc asystent wykonuje je tylko na wyraźną prośbę.
 - Lista wszystkich własnych widgetów oraz wszystkich szablonów komunikatów, także nieprzypisanych do progów. Subskrypcje Kick v2 są edytowalne; pozostałe zdarzenia Twitch/Kick udostępniają tylko identyfikator, typ i wersję.
 - Tworzenie celów, rankingów, odliczań oraz dodatkowych szablonów alertu v2. Alert wpłaty jest jeden na konto, ale może mieć wiele szablonów.
-- Style tekstów, odstępy rankingów, pozycje elementów alertów v2, animacje, wybór głosu TTS, progi kwotowe i wygląd odliczania.
+- Style tekstów, odstępy rankingów, pozycje elementów alertów v2, animacje, wybór głosu TTS, progi kwotowe, wygląd i czas początkowy odliczania.
+- Uruchamianie, wstrzymywanie oraz dodawanie i odejmowanie czasu odliczania wyłącznie na wyraźną prośbę. Zmiana jest od razu widoczna na transmisji.
 - Filtr wulgaryzmów, własna lista blokowanych fraz i ustawienia strony wpłat.
 - Testowy komunikat wyłącznie na wyraźną prośbę. Może pojawić się i odtworzyć istniejący dźwięk na transmisji. Nie tworzy wpłaty, postępu celu ani audio TTS. Potwierdzenie kolejki nie oznacza wyświetlenia.
 
@@ -19,7 +21,7 @@ Obrys tekstu ustawiaj przez `text_styles.<część>.border` i `border_color`, a 
 
 Błędy i propozycje funkcji asystent może zgłosić zespołowi StreamPay przez `send_feedback`.
 
-Zakres zmian wyglądu zależy od typu i wersji widgetu. Cele i alerty v1 mają zamkniętą listę fontów, cele i rankingi nie obsługują dowolnych współrzędnych x/y. Zmiana progów zastępuje całą listę, dlatego asystent musi wcześniej odczytać i zachować pozostałe reguły oraz ich identyfikatory. MCP nie usuwa widgetów, nie przesyła plików, nie edytuje własnego kodu ani nie steruje uruchomionym odliczaniem. Nie inicjuje płatności ani wypłat.
+Zakres zmian wyglądu zależy od typu i wersji widgetu. Cele i alerty v1 mają zamkniętą listę fontów, cele i rankingi nie obsługują dowolnych współrzędnych x/y. Zmiana progów zastępuje całą listę, dlatego asystent musi wcześniej odczytać i zachować pozostałe reguły oraz ich identyfikatory. MCP nie usuwa widgetów, nie przesyła plików, nie edytuje własnego kodu Sterowanie odliczaniem (`running`, `remaining_seconds`, `change_countdown_time`) działa na żywo, dlatego asystent używa go tylko na wyraźną prośbę. Nie inicjuje płatności ani wypłat.
 
 ## Subskrypcje Kick
 
@@ -60,6 +62,6 @@ Edytowalne źródło pakietu znajduje się w `plugins/streampay/` głównego rep
 
 ## Informacja dla recenzentów
 
-Przed zgłoszeniem wersji 1.0.6 wdroż backend z migracjami obrysu i wielkich liter oraz zbuduj frontend widgetów. Potwierdź 23 narzędzia oraz pola `border`, `border_color`, `border_width` i `uppercase` w schematach `text_styles` przez autoryzowane `tools/list`. Wgranie pakietu nie wdraża backendu.
+Przed zgłoszeniem wersji 1.0.9 wdroż backend z narzędziami `get_poll` i `manage_poll` (potwierdź 26 narzędzi przez autoryzowane `tools/list`). Wcześniej, dla 1.0.8: wdroż backend z polami `remaining_seconds` i `running` w `update-countdown-tool` oraz narzędziem `change_countdown_time`. Potwierdź 24 narzędzia przez autoryzowane `tools/list`: `remaining_seconds` przyjmuje 0–31536000 s, `running` wartość logiczną, a `change_countdown_time` wymaga `confirm_live: true`. Wgranie pakietu nie wdraża backendu.
 
 Reviewer credentials are intentionally excluded from this public package. StreamPay provides the dedicated review account and sign-in instructions only through the secure Anthropic or OpenAI submission form. The retained demo recording shows the earlier feature set; new tools are covered by the updated review scenarios.
